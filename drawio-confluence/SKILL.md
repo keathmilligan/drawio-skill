@@ -170,9 +170,87 @@ confluence_upload_attachment(
 If an attachment with the same filename already exists, a **new version**
 is created automatically (the old version is preserved in history).
 
-### Step 4: Update Page Content to Reference the Diagram
+### Step 4: Embed the Diagram on the Page
 
-Update the page to mention or embed the diagram:
+For the best user experience, export the diagram to PNG and embed it inline
+on the page. See **Embedding Options** below for all approaches. The
+recommended approach (Option A) embeds the PNG image inline and provides a
+download link to the editable `.drawio` source.
+
+If you cannot export to PNG (no draw.io CLI available), fall back to
+Option B (downloadable attachment link).
+
+### Embedding Options
+
+**IMPORTANT:** Always ask the user which embedding option they prefer. If
+they don't have a preference, use Option A (inline image) as it is the most
+reliable and universally supported approach.
+
+#### Option A: Inline Image -- RECOMMENDED (Most Reliable)
+
+Export the diagram to PNG or SVG, upload the image as an attachment, and
+embed it using Confluence storage format. This approach:
+
+- Works on **every** Confluence instance (no app dependencies)
+- Renders inline on the page without user interaction
+- Is the most reliable option available via the API
+
+**Step 1: Export the diagram to PNG**
+
+Use the `drawio` CLI to export the `.drawio` file to PNG. If the CLI is
+not available, the user can export manually from draw.io desktop or web.
+
+```bash
+# Export using draw.io CLI (if available)
+drawio --export --format png --output system-architecture.png system-architecture.drawio
+
+# Or with xvfb for headless environments
+xvfb-run drawio --export --format png --output system-architecture.png system-architecture.drawio
+```
+
+If the `drawio` CLI is not installed, tell the user to export manually and
+provide the PNG file path back to you. Do NOT attempt to render the XML
+to an image programmatically -- the draw.io CLI or app is required.
+
+**Step 2: Upload both the `.drawio` source and the `.png` image**
+
+Upload both files so the source is available for future editing:
+
+```
+confluence_upload_attachment(
+  content_id="<page_id>",
+  file_path="./system-architecture.drawio",
+  comment="Diagram source (editable in draw.io)"
+)
+confluence_upload_attachment(
+  content_id="<page_id>",
+  file_path="./system-architecture.png",
+  comment="Diagram image (rendered from .drawio source)"
+)
+```
+
+**Step 3: Embed the image in the page**
+
+Use Confluence storage format to embed the PNG inline:
+
+```
+confluence_update_page(
+  page_id="<page_id>",
+  title="Architecture Diagrams",
+  content="<h2>System Architecture</h2><ac:image ac:width=\"1200\"><ri:attachment ri:filename=\"system-architecture.png\"/></ac:image><p><em>Source: <ac:link><ri:attachment ri:filename=\"system-architecture.drawio\"/><ac:plain-text-link-body><![CDATA[system-architecture.drawio]]></ac:plain-text-link-body></ac:link> (open in <a href=\"https://app.diagrams.net/\">draw.io</a> to edit)</em></p>",
+  content_format="storage",
+  version_comment="Added architecture diagram"
+)
+```
+
+This embeds the PNG visually and provides a download link to the editable
+`.drawio` source file below it.
+
+#### Option B: Downloadable Attachment Only (Simplest)
+
+Reference the file by name in the page content. Users download and open in
+draw.io. This always works and requires no special Confluence apps, but the
+diagram is **not rendered inline** -- users must download and open it.
 
 ```
 confluence_update_page(
@@ -183,41 +261,42 @@ confluence_update_page(
 )
 ```
 
-### Embedding Options
+#### Option C: Draw.io Confluence App Macro (Unreliable via API)
 
-#### Option A: Downloadable Attachment (Default)
+**WARNING: This approach is unreliable when creating pages via the API.**
+The `drawio` structured macro depends on the draw.io Confluence app being
+installed AND requires specific internal state that is normally set up by
+the app's interactive editor. When you insert the macro via the storage
+format API, the macro often **cannot find the attachment** and shows a
+"file was not found" error, even when the attachment exists on the page.
 
-Reference the file by name in the page content. Users download and open in
-draw.io. This always works and requires no special Confluence apps.
+**Known failure modes:**
 
-#### Option B: Inline Image (Requires Export)
+1. `diagramName` parameter without the file extension -- the macro cannot
+   resolve the attachment
+2. `diagramName` parameter with the file extension -- may still fail
+   because the macro expects internal metadata (revision tracking, macro
+   ID mapping) that is only created when the diagram is inserted through
+   the draw.io app's interactive UI in the Confluence editor
+3. Using `<ac:plain-text-body>` with embedded XML -- may work on some
+   instances but behavior is inconsistent
 
-If you export the diagram to PNG/SVG first, upload the image and embed it
-using Confluence storage format:
-
-```
-confluence_update_page(
-  page_id="<page_id>",
-  title="Architecture Diagrams",
-  content="<ac:image ac:width=\"800\"><ri:attachment ri:filename=\"system-architecture.png\"/></ac:image>",
-  content_format="storage",
-  version_comment="Added architecture diagram image"
-)
-```
-
-#### Option C: Draw.io Confluence App Macro
-
-If the draw.io Confluence app is installed on the instance, embed the diagram
-natively:
+If the user specifically requests this approach, use the full filename
+(including `.drawio` extension) as the `diagramName`:
 
 ```xml
 <ac:structured-macro ac:name="drawio" ac:schema-version="1">
-  <ac:parameter ac:name="diagramName">system-architecture</ac:parameter>
-  <ac:plain-text-body><![CDATA[<drawio XML content>]]></ac:plain-text-body>
+  <ac:parameter ac:name="diagramName">system-architecture.drawio</ac:parameter>
+  <ac:parameter ac:name="width">1200</ac:parameter>
+  <ac:parameter ac:name="simple">0</ac:parameter>
 </ac:structured-macro>
 ```
 
-This requires the draw.io app and must use `content_format="storage"`.
+This must use `content_format="storage"`. **Do NOT omit the `.drawio`
+extension from the `diagramName` parameter.**
+
+Be prepared for this to fail. If it does, fall back to Option A (inline
+image).
 
 ---
 
@@ -426,6 +505,9 @@ GIF, WebP, SVG, BMP). Useful for reviewing exported diagram images.
 | Overwriting page content on update         | Read existing page first if you need to append    |
 | Missing `version_comment`                  | Always include for traceability                   |
 | `file_paths` as array in batch upload      | Must be a comma-separated **string**, not array   |
+| Using `drawio` macro via API for embedding | The draw.io macro is unreliable via API -- use inline PNG instead (Option A) |
+| Omitting `.drawio` extension in `diagramName` | Always include the full filename with extension |
+| Assuming draw.io app is installed          | Always prefer Option A (PNG) unless user confirms the app is installed AND wants the macro |
 
 ---
 
