@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="AI Agent" version="26.0.0">
+  <diagram id="mf-1" name="Event-Driven Message Flow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1"
+                  tooltips="1" connect="1" arrows="1" fold="1" page="1"
+                  pageScale="1" pageWidth="1400" pageHeight="800"
+                  math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ============================================ -->
+        <!-- Title                                        -->
+        <!-- ============================================ -->
+        <mxCell id="title" value="&lt;b&gt;Event-Driven Message Flow&lt;/b&gt;"
+                style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=top;
+                       strokeColor=none;fillColor=none;fontColor=#1e3a5f;"
+                vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="400" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="subtitle" value="&lt;i&gt;Order processing pipeline with event sourcing&lt;/i&gt;"
+                style="text;html=1;fontSize=12;fontStyle=2;align=left;verticalAlign=top;
+                       strokeColor=none;fillColor=none;fontColor=#6b7280;"
+                vertex="1" parent="1">
+          <mxGeometry x="40" y="50" width="400" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- Column Labels                                -->
+        <!-- ============================================ -->
+        <mxCell id="col-producers" value="&lt;b&gt;Producers&lt;/b&gt;"
+                style="text;html=1;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;
+                       strokeColor=none;fillColor=none;fontColor=#1971c2;"
+                vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="160" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="col-channels" value="&lt;b&gt;Channels&lt;/b&gt;"
+                style="text;html=1;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;
+                       strokeColor=none;fillColor=none;fontColor=#d97706;"
+                vertex="1" parent="1">
+          <mxGeometry x="420" y="90" width="160" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="col-consumers" value="&lt;b&gt;Consumers&lt;/b&gt;"
+                style="text;html=1;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;
+                       strokeColor=none;fillColor=none;fontColor=#059669;"
+                vertex="1" parent="1">
+          <mxGeometry x="820" y="90" width="160" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- Producers (left side)                        -->
+        <!-- ============================================ -->
+
+        <!-- Order Service -->
+        <mxCell id="svc-order" value="&lt;b&gt;Order Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#1e3a5f&quot;&gt;REST API&lt;/font&gt;"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1971c2;
+                       strokeWidth=2;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Payment Service -->
+        <mxCell id="svc-payment" value="&lt;b&gt;Payment Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#1e3a5f&quot;&gt;Stripe Integration&lt;/font&gt;"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1971c2;
+                       strokeWidth=2;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="60" y="310" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Inventory Service -->
+        <mxCell id="svc-inventory" value="&lt;b&gt;Inventory Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#1e3a5f&quot;&gt;Stock Management&lt;/font&gt;"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1971c2;
+                       strokeWidth=2;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="60" y="470" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- Channels (center)                            -->
+        <!-- ============================================ -->
+
+        <!-- Order Events Topic -->
+        <mxCell id="topic-orders" value="&lt;b&gt;order-events&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#831843&quot;&gt;Topic&lt;/font&gt;"
+                style="shape=parallelogram;whiteSpace=wrap;html=1;size=0.15;
+                       fillColor=#fce7f3;strokeColor=#db2777;strokeWidth=2;fontSize=11;"
+                vertex="1" parent="1">
+          <mxGeometry x="380" y="150" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Payment Events Topic -->
+        <mxCell id="topic-payments" value="&lt;b&gt;payment-events&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#831843&quot;&gt;Topic&lt;/font&gt;"
+                style="shape=parallelogram;whiteSpace=wrap;html=1;size=0.15;
+                       fillColor=#fce7f3;strokeColor=#db2777;strokeWidth=2;fontSize=11;"
+                vertex="1" parent="1">
+          <mxGeometry x="380" y="310" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Fulfillment Queue -->
+        <mxCell id="queue-fulfillment" value="&lt;b&gt;fulfillment-queue&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#78350f&quot;&gt;Queue&lt;/font&gt;"
+                style="shape=cylinder3;whiteSpace=wrap;html=1;size=10;
+                       fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=11;"
+                vertex="1" parent="1">
+          <mxGeometry x="390" y="470" width="140" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Dead Letter Queue -->
+        <mxCell id="dlq" value="&lt;b&gt;dead-letter-queue&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#7f1d1d&quot;&gt;DLQ&lt;/font&gt;"
+                style="shape=cylinder3;whiteSpace=wrap;html=1;size=10;
+                       fillColor=#fee2e2;strokeColor=#ef4444;strokeWidth=2;dashed=1;fontSize=11;"
+                vertex="1" parent="1">
+          <mxGeometry x="390" y="630" width="140" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- Router / Exchange                            -->
+        <!-- ============================================ -->
+        <mxCell id="router" value="&lt;b&gt;Router&lt;/b&gt;"
+                style="rhombus;whiteSpace=wrap;html=1;
+                       fillColor=#e0e7ff;strokeColor=#4f46e5;strokeWidth=2;fontSize=11;"
+                vertex="1" parent="1">
+          <mxGeometry x="620" y="240" width="100" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- Consumers (right side)                       -->
+        <!-- ============================================ -->
+
+        <!-- Notification Service -->
+        <mxCell id="svc-notify" value="&lt;b&gt;Notification&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#064e3b&quot;&gt;Email / SMS / Push&lt;/font&gt;"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#059669;
+                       strokeWidth=2;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="820" y="140" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Analytics Service -->
+        <mxCell id="svc-analytics" value="&lt;b&gt;Analytics&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#064e3b&quot;&gt;Metrics / Dashboard&lt;/font&gt;"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#059669;
+                       strokeWidth=2;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="820" y="250" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Fulfillment Service -->
+        <mxCell id="svc-fulfill" value="&lt;b&gt;Fulfillment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#064e3b&quot;&gt;Shipping / Delivery&lt;/font&gt;"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#059669;
+                       strokeWidth=2;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="820" y="370" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Warehouse Service -->
+        <mxCell id="svc-warehouse" value="&lt;b&gt;Warehouse&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#064e3b&quot;&gt;Stock Adjustment&lt;/font&gt;"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#059669;
+                       strokeWidth=2;fontSize=12;"
+                vertex="1" parent="1">
+          <mxGeometry x="820" y="480" width="160" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- Edges: Producers -> Channels                 -->
+        <!-- ============================================ -->
+
+        <!-- Order Service -> order-events -->
+        <mxCell id="edge-order-topic" value="OrderCreated"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;
+                       fontSize=10;fontStyle=2;fontColor=#333333;
+                       exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                       entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="svc-order" target="topic-orders">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Payment Service -> payment-events -->
+        <mxCell id="edge-payment-topic" value="PaymentCompleted"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;
+                       fontSize=10;fontStyle=2;fontColor=#333333;
+                       exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                       entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="svc-payment" target="topic-payments">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Inventory Service -> fulfillment-queue -->
+        <mxCell id="edge-inventory-queue" value="StockReserved"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;
+                       fontSize=10;fontStyle=2;fontColor=#333333;
+                       exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                       entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="svc-inventory" target="queue-fulfillment">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- Edges: Channels -> Router / Consumers        -->
+        <!-- ============================================ -->
+
+        <!-- order-events -> Router -->
+        <mxCell id="edge-topic-router"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#7c3aed;strokeWidth=1.5;endArrow=block;endFill=1;
+                       exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                       entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="topic-orders" target="router">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- payment-events -> Router -->
+        <mxCell id="edge-payment-router"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#7c3aed;strokeWidth=1.5;endArrow=block;endFill=1;
+                       exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                       entryX=0;entryY=0.75;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="topic-payments" target="router">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Router -> Notification -->
+        <mxCell id="edge-router-notify" value="notify"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#7c3aed;strokeWidth=1.5;endArrow=block;endFill=1;
+                       fontSize=10;fontColor=#7c3aed;
+                       exitX=1;exitY=0.25;exitDx=0;exitDy=0;
+                       entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="router" target="svc-notify">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Router -> Analytics -->
+        <mxCell id="edge-router-analytics" value="track"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#7c3aed;strokeWidth=1.5;endArrow=block;endFill=1;
+                       fontSize=10;fontColor=#7c3aed;
+                       exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                       entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="router" target="svc-analytics">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Router -> Fulfillment -->
+        <mxCell id="edge-router-fulfill" value="fulfill"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#7c3aed;strokeWidth=1.5;endArrow=block;endFill=1;
+                       fontSize=10;fontColor=#7c3aed;
+                       exitX=1;exitY=0.75;exitDx=0;exitDy=0;
+                       entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="router" target="svc-fulfill">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- fulfillment-queue -> Warehouse -->
+        <mxCell id="edge-queue-warehouse" value="consume"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;
+                       fontSize=10;fontStyle=2;fontColor=#333333;
+                       exitX=1;exitY=0.5;exitDx=0;exitDy=0;
+                       entryX=0;entryY=0.5;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="queue-fulfillment" target="svc-warehouse">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- Dead Letter Queue connection                 -->
+        <!-- ============================================ -->
+
+        <!-- fulfillment-queue -> DLQ (on failure) -->
+        <mxCell id="edge-queue-dlq" value="on failure"
+                style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;
+                       strokeColor=#ef4444;strokeWidth=1.5;dashed=1;
+                       endArrow=block;endFill=1;fontSize=10;fontColor=#ef4444;
+                       exitX=0.5;exitY=1;exitDx=0;exitDy=0;
+                       entryX=0.5;entryY=0;entryDx=0;entryDy=0;"
+                edge="1" parent="1" source="queue-fulfillment" target="dlq">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- Legend                                       -->
+        <!-- ============================================ -->
+        <mxCell id="legend" value="&lt;b&gt;Legend&lt;/b&gt;&lt;br&gt;Solid black = publish/consume&lt;br&gt;Purple = event routing&lt;br&gt;Dashed red = error path (DLQ)"
+                style="text;html=1;fontSize=10;align=left;verticalAlign=top;
+                       strokeColor=#9ca3af;fillColor=#f9fafb;rounded=1;
+                       spacingLeft=8;spacingTop=6;"
+                vertex="1" parent="1">
+          <mxGeometry x="1060" y="620" width="200" height="70" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
